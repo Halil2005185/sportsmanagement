@@ -1,15 +1,15 @@
 import { useState } from "react"
 import { BsStars } from "react-icons/bs";
 import footballPlayer from "/images/footballPlayer.png"
-import FAQ from "../../../components/FAQ/faq";
-import GainFrom from "../../../components/GainFrom/gainFrom";
-import Studyom from "../../../components/Studyom/studyom";
-import WhyOaSports from "../../../components/WhyOaSports/whyOaSport";
+import FAQ from "../../components/FAQ/faq";
+import GainFrom from "../../components/GainFrom/gainFrom";
+import Studyom from "../../components/Studyom/studyom";
+import WhyOaSports from "../../components/WhyOaSports/whyOaSport";
 import blackman from "/images/blackman.png"
 import blueman from "/images/blueman.png"
 import grawman from "/images/grawman.png"
 import tabletman from "/images/tabletman.png"
-import StartingJourney from "../../../components/StartingJourney/startingJourney";
+import StartingJourney from "../../components/StartingJourney/startingJourney";
 import hack from "/images/hack.png"
 import manandgoogle from "/images/manandgoogle.png"
 import flash from "/images/flash.png"
