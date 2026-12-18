@@ -14,14 +14,17 @@ import SuccessfulPayment from "./page/PaymentState/successfulPayment"
 import FailedPayment from "./page/PaymentState/FailedPayment"
 import NotFound from "./page/NotFound/notFound"
 import LangWrapper from "./components/langWrapper"
+import RouteEffects from "./components/RouteEffects"
+import i18n from "./i18n"
 
 function App() {
 
   return (
     <>
+      <RouteEffects />
       <Header />
       <Routes>
-        <Route path="/" element={<Navigate to="/en" replace />} />
+        <Route path="/" element={<Navigate to={`/${i18n.language || "en"}`} replace />} />
 
         <Route path="/:lang" element={<LangWrapper />}>
           <Route index element={<Home />} />

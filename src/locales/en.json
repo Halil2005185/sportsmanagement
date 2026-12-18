@@ -313,37 +313,30 @@
   },
   "newsContactPage": {
     "date": "25 October 2025",
-
     "heroTitle": "Academy latest news and updates",
-
     "intro1": "From first look to final player conversion, design impacts every step of a game's journey. In the video game industry, graphic design isn’t just about aesthetics. It’s how studios communicate with publishers, players, and the wider gaming community. Whether it’s presenting a new project, preparing a crowdfunding campaign, or crafting a store page, design is what makes your message clear, appealing, and memorable.",
-
     "intro2": "Here are five essential reasons why graphic design is a critical tool for any game developer or studio.",
-
     "sections": {
       "section1": {
         "title": "First Impressions define Perception",
-
         "description": "The first visual contact someone has with your game will heavily influence how they perceive its quality and relevance. This first impression might come from a Steam capsule, a pitch deck cover, a Kickstarter banner, or a social media teaser. If these visuals fail to quickly communicate what your game is about, or look unpolished, the opportunity for engagement is lost. Even before gameplay videos or text descriptions, these images tell players or publishers whether the game feels premium, amateur, unique, or forgettable. ➡ Example: A survival-horror game using bright, cartoonish visuals on its landing page sends a confusing signal. The design must match the tone of the experience you’re offering."
       },
-
       "section2": {
         "title": "Design Simplifies Complex ideas",
-
         "description": "Games are intricate products, and explaining unique gameplay mechanics, monetization models, or narrative systems in plain text is often ineffective. Visual aids — like infographics, diagrams, wireframes, and UI mockups — are essential for making complex ideas easy to grasp at a glance. ➡ Example: A roguelike with procedural map design can be far better explained with a simple diagram showing how levels evolve, rather than a lengthy paragraph of text. Whether you’re preparing a pitch presentation for publishers or an onboarding tutorial for players, clear visuals enhance comprehension and retention."
       },
-
       "section3": {
         "title": "Good Design differentiates you in a Saturated Market",
-
         "description": "The gaming landscape is extremely competitive. High-quality design is one of the few reliable ways to stand out when players or stakeholders are quickly scrolling through endless options. Polished design can elevate even small indie projects by making them look production-ready and professional. ➡ Example: A Kickstarter campaign with consistent branding, custom visuals for reward tiers, and high-quality concept art is more likely to attract attention than a campaign relying on generic templates. Design becomes a key differentiator that can either open doors or keep them firmly shut."
       }
     },
-
     "relatedTopics": {
       "before": "Related",
       "after": "Topics"
-    }
+    },
+    "backToNews": "Back to news",
+    "by": "By",
+    "readTime": "{{count}} min read"
   },
   "newsPage": {
     "hero": {
@@ -359,6 +352,14 @@
         "highlight": "clients",
         "after": "say about us"
       }
+    },
+    "search": {
+      "results": "{{count}} articles found",
+      "noResults": "No articles match your search",
+      "noResultsHint": "Try another word or clear the filters.",
+      "clear": "Clear filters",
+      "voice": "Search by voice",
+      "listening": "Listening..."
     }
   },
   "searchSection": {
@@ -371,63 +372,99 @@
         "date": "25 Oct 2025",
         "title": "Night Games",
         "description": "We manage the planning behind the scenes with expertise, while helping you excel on the field.",
-        "tags": ["Football", "Analysis", "Strategy"],
+        "tags": [
+          "Football",
+          "Analysis",
+          "Strategy"
+        ],
         "author": "Ahmed Ali"
       },
       "card2": {
         "date": "28 Oct 2025",
         "title": "Match Strategy",
         "description": "Professional tactical planning designed to improve team coordination and match performance.",
-        "tags": ["Tactics", "Coaching", "Planning"],
+        "tags": [
+          "Tactics",
+          "Coaching",
+          "Planning"
+        ],
         "author": "John Carter"
       },
       "card3": {
         "date": "02 Nov 2025",
         "title": "Player Development",
         "description": "Helping athletes improve technical and mental performance through modern training systems.",
-        "tags": ["Training", "Players", "Development"],
+        "tags": [
+          "Training",
+          "Players",
+          "Development"
+        ],
         "author": "Michael Lee"
       },
       "card4": {
         "date": "06 Nov 2025",
         "title": "Sports Analytics",
         "description": "Data-driven analysis provides deeper insights into team and player performance.",
-        "tags": ["Data", "Performance", "Analytics"],
+        "tags": [
+          "Data",
+          "Performance",
+          "Analytics"
+        ],
         "author": "Sarah Wilson"
       },
       "card5": {
         "date": "10 Nov 2025",
         "title": "Elite Coaching",
         "description": "Experienced coaching staff guiding players and teams toward long-term success.",
-        "tags": ["Coach", "Leadership", "Success"],
+        "tags": [
+          "Coach",
+          "Leadership",
+          "Success"
+        ],
         "author": "David Brown"
       },
       "card6": {
         "date": "14 Nov 2025",
         "title": "Referee Support",
         "description": "Advanced referee consultancy and match management solutions for professional leagues.",
-        "tags": ["Referee", "League", "Support"],
+        "tags": [
+          "Referee",
+          "League",
+          "Support"
+        ],
         "author": "Emma Taylor"
       },
       "card7": {
         "date": "18 Nov 2025",
         "title": "Scouting Network",
         "description": "Connecting talented athletes with the right clubs and opportunities worldwide.",
-        "tags": ["Scouting", "Talent", "Network"],
+        "tags": [
+          "Scouting",
+          "Talent",
+          "Network"
+        ],
         "author": "Chris Martin"
       },
       "card8": {
         "date": "21 Nov 2025",
         "title": "Medical Performance",
         "description": "Reducing injury risks and improving recovery through sports science and medical support.",
-        "tags": ["Health", "Recovery", "Science"],
+        "tags": [
+          "Health",
+          "Recovery",
+          "Science"
+        ],
         "author": "Laura White"
       },
       "card9": {
         "date": "25 Nov 2025",
         "title": "Future of Football",
         "description": "Exploring innovation and technology shaping the next generation of football.",
-        "tags": ["Innovation", "Technology", "Future"],
+        "tags": [
+          "Innovation",
+          "Technology",
+          "Future"
+        ],
         "author": "Daniel Green"
       }
     }
@@ -601,7 +638,16 @@
     },
     "searchNumber": "Search Number",
     "searchLanguage": "Search Language...",
-    "searchCountry": "Search Country..."
+    "searchCountry": "Search Country...",
+    "validation": {
+      "required": "This field is required",
+      "email": "Enter a valid email address",
+      "message": "Message must be at least 10 characters",
+      "sending": "Sending...",
+      "successTitle": "Message sent!",
+      "successText": "Thanks {{name}}, we will get back to you within 24 hours.",
+      "sendAnother": "Send another message"
+    }
   },
   "footer": {
     "description": "OA Sports is a multifaceted sports consulting and management company bringing together multidisciplinary expertise under one roof.",
@@ -617,5 +663,58 @@
       "article": "Article",
       "contact": "Contact us"
     }
+  },
+  "common": {
+    "siteName": "Sports Management",
+    "backHome": "Back to home",
+    "contactUs": "Contact us"
+  },
+  "paymentPage": {
+    "title": {
+      "before": "Complete your",
+      "highlight": "payment"
+    },
+    "cardNumber": "Card number",
+    "cardHolder": "Card holder name",
+    "cardHolderPlaceholder": "Name on card",
+    "cvv": "Security code",
+    "expiry": "Expiry date",
+    "payNow": "Pay now",
+    "processing": "Processing...",
+    "orderDetails": "Order details",
+    "plan": "Plan",
+    "duration": "Duration",
+    "oneMonth": "1 month",
+    "total": "Total",
+    "changePlan": "Change plan",
+    "demoNote": "Demo checkout: no real payment is made.",
+    "testHint": "Use 4242 4242 4242 4242 for a successful payment, or 4000 0000 0000 0002 to see a declined one.",
+    "errors": {
+      "cardNumber": "Enter a valid card number",
+      "cardHolder": "Enter the name on the card",
+      "expiry": "Enter a valid future date (MM/YY)",
+      "cvv": "Enter a 3 or 4 digit code"
+    }
+  },
+  "paymentResult": {
+    "success": {
+      "before": "Your payment was",
+      "highlight": "successfully",
+      "after": "completed"
+    },
+    "failed": {
+      "before": "We",
+      "highlight": "couldn’t complete",
+      "after": "your payment",
+      "reason": "Your card was declined. No money was taken from your account."
+    },
+    "orderNumber": "Order number",
+    "date": "Date",
+    "card": "Card",
+    "downloadInvoice": "Download invoice",
+    "tryAgain": "Try again",
+    "noOrder": "No order found. Choose a plan to get started.",
+    "seePlans": "See plans",
+    "invoice": "Invoice"
   }
 }

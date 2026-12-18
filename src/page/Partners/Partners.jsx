@@ -5,8 +5,7 @@ import SbuUniversity from "../../components/SbuUniversity/sbuUniversity";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import i18n from "../../i18n";
-const currentLang = i18n.language || localStorage.getItem("lang") || "en";
+import useCurrentLang from "../../hooks/useCurrentLang";
 
 const MotionLink = motion.create(Link)
 const container = {
@@ -30,6 +29,7 @@ const item = {
 };
 
 function Partners() {
+    const currentLang = useCurrentLang();
     const { t } = useTranslation()
     return (
         <section className="bg-[#121212]">
@@ -44,7 +44,7 @@ function Partners() {
                         variants={item}
                         className="italic font-bold text-white leading-[100%] text-[32px] lg:text-[48px] font-['Platypi']"
                     >
-                        {t("partnersPage.hero.title.before")}<span className="text-[#D2FF00]">{t("partnersPage.hero.title.highlight")}</span>
+                        {t("partnersPage.hero.title.before")} <span className="text-[#D2FF00]">{t("partnersPage.hero.title.highlight")}</span>
                     </motion.h2>
                     <motion.div
                         values={container}

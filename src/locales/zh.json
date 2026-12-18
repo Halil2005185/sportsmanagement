@@ -325,6 +325,14 @@
         "highlight": "客户",
         "after": "对我们的评价"
       }
+    },
+    "search": {
+      "results": "找到 {{count}} 篇文章",
+      "noResults": "没有与您的搜索匹配的文章",
+      "noResultsHint": "请尝试其他关键词或清除筛选条件。",
+      "clear": "清除筛选",
+      "voice": "语音搜索",
+      "listening": "正在聆听..."
     }
   },
   "newsContactPage": {
@@ -349,7 +357,10 @@
     "relatedTopics": {
       "before": "相关",
       "after": "主题"
-    }
+    },
+    "backToNews": "返回新闻",
+    "by": "作者",
+    "readTime": "阅读约 {{count}} 分钟"
   },
   "searchSection": {
     "placeholder": "按主题搜索..."
@@ -361,63 +372,99 @@
         "date": "2025年10月25日",
         "title": "夜场比赛",
         "description": "我们凭借专业知识管理幕后规划，同时助您在赛场上脱颖而出。",
-        "tags": ["足球", "分析", "战略"],
+        "tags": [
+          "足球",
+          "分析",
+          "战略"
+        ],
         "author": "Ahmed Ali"
       },
       "card2": {
         "date": "2025年10月28日",
         "title": "比赛战略",
         "description": "旨在提高团队协调和比赛表现的专业战术规划。",
-        "tags": ["战术", "教练", "规划"],
+        "tags": [
+          "战术",
+          "教练",
+          "规划"
+        ],
         "author": "John Carter"
       },
       "card3": {
         "date": "2025年11月02日",
         "title": "球员发展",
         "description": "通过现代训练系统帮助运动员提高技术和心理表现。",
-        "tags": ["训练", "球员", "发展"],
+        "tags": [
+          "训练",
+          "球员",
+          "发展"
+        ],
         "author": "Michael Lee"
       },
       "card4": {
         "date": "2025年11月06日",
         "title": "体育数据分析",
         "description": "数据驱动的分析为您提供对团队和球员表现的深入见解。",
-        "tags": ["数据", "表现", "分析"],
+        "tags": [
+          "数据",
+          "表现",
+          "分析"
+        ],
         "author": "Sarah Wilson"
       },
       "card5": {
         "date": "2025年11月10日",
         "title": "精英执教",
         "description": "经验丰富的教练团队引导球员和球队走向长期成功。",
-        "tags": ["教练", "领导力", "成功"],
+        "tags": [
+          "教练",
+          "领导力",
+          "成功"
+        ],
         "author": "David Brown"
       },
       "card6": {
         "date": "2025年11月14日",
         "title": "裁判支持",
         "description": "为职业联赛提供先进的裁判咨询和比赛管理解决方案。",
-        "tags": ["裁判", "联赛", "支持"],
+        "tags": [
+          "裁判",
+          "联赛",
+          "支持"
+        ],
         "author": "Emma Taylor"
       },
       "card7": {
         "date": "2025年11月18日",
         "title": "球探网络",
         "description": "将优秀运动员与全球范围内的合适俱乐部和机会联系起来。",
-        "tags": ["球探", "人才", "网络"],
+        "tags": [
+          "球探",
+          "人才",
+          "网络"
+        ],
         "author": "Chris Martin"
       },
       "card8": {
         "date": "2025年11月21日",
         "title": "医疗表现",
         "description": "通过运动科学和医疗支持降低受伤风险并提高恢复速度。",
-        "tags": ["健康", "恢复", "科学"],
+        "tags": [
+          "健康",
+          "恢复",
+          "科学"
+        ],
         "author": "Laura White"
       },
       "card9": {
         "date": "2025年11月25日",
         "title": "足球的未来",
         "description": "探索塑造下一代足球的创新与技术。",
-        "tags": ["创新", "技术", "未来"],
+        "tags": [
+          "创新",
+          "技术",
+          "未来"
+        ],
         "author": "Daniel Green"
       }
     }
@@ -592,7 +639,16 @@
     },
     "searchNumber": "搜索号码",
     "searchLanguage": "搜索语言...",
-    "searchCountry": "搜索国家..."
+    "searchCountry": "搜索国家...",
+    "validation": {
+      "required": "此字段为必填项",
+      "email": "请输入有效的电子邮件地址",
+      "message": "消息至少需要 10 个字符",
+      "sending": "发送中...",
+      "successTitle": "消息已发送！",
+      "successText": "谢谢 {{name}}，我们将在 24 小时内回复您。",
+      "sendAnother": "再发送一条消息"
+    }
   },
   "footer": {
     "description": "OA Sports 是一家多元化的体育咨询与管理公司，汇集了各领域的多学科专业知识。",
@@ -608,5 +664,58 @@
       "article": "文章",
       "contact": "联系我们"
     }
+  },
+  "common": {
+    "siteName": "体育管理",
+    "backHome": "返回首页",
+    "contactUs": "联系我们"
+  },
+  "paymentPage": {
+    "title": {
+      "before": "完成您的",
+      "highlight": "付款"
+    },
+    "cardNumber": "卡号",
+    "cardHolder": "持卡人姓名",
+    "cardHolderPlaceholder": "卡上的姓名",
+    "cvv": "安全码",
+    "expiry": "有效期",
+    "payNow": "立即付款",
+    "processing": "处理中...",
+    "orderDetails": "订单详情",
+    "plan": "套餐",
+    "duration": "期限",
+    "oneMonth": "1 个月",
+    "total": "总计",
+    "changePlan": "更换套餐",
+    "demoNote": "演示结账：不会产生真实付款。",
+    "testHint": "使用 4242 4242 4242 4242 模拟付款成功，或使用 4000 0000 0000 0002 查看付款被拒。",
+    "errors": {
+      "cardNumber": "请输入有效的卡号",
+      "cardHolder": "请输入卡上的姓名",
+      "expiry": "请输入有效的未来日期 (MM/YY)",
+      "cvv": "请输入 3 或 4 位安全码"
+    }
+  },
+  "paymentResult": {
+    "success": {
+      "before": "您的付款已",
+      "highlight": "成功",
+      "after": "完成"
+    },
+    "failed": {
+      "before": "我们",
+      "highlight": "未能完成",
+      "after": "您的付款",
+      "reason": "您的卡被拒绝。您的账户未被扣款。"
+    },
+    "orderNumber": "订单号",
+    "date": "日期",
+    "card": "卡",
+    "downloadInvoice": "下载发票",
+    "tryAgain": "重试",
+    "noOrder": "未找到订单。请选择一个套餐开始。",
+    "seePlans": "查看套餐",
+    "invoice": "发票"
   }
 }

@@ -12,10 +12,10 @@ import { FaTiktok } from "react-icons/fa";
 import { FaSnapchatGhost } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTranslation } from "react-i18next";
-import i18n from "../../i18n";
+import useCurrentLang from "../../hooks/useCurrentLang";
 
 function Footer() {
-    const currentLang = i18n.language || localStorage.getItem("lang") || "en"
+    const currentLang = useCurrentLang();
     const Navber = [
         { id: 1, label: "footer.navbar.home", path: `/${currentLang}` },
         { id: 2, label: "footer.navbar.services", path: `/${currentLang}/services` },
@@ -63,7 +63,7 @@ function Footer() {
                         <p className=" text-[#D2FF00] text-[20px] leading-[100%] font-bold  ">{t("footer.contactUs")}</p>
                         <div className="flex flex-col gap-3" >
                             {Contacts.map((contact) => (
-                                <div key={contact.id} className="flex gap-2 items-centers">
+                                <div key={contact.id} className="flex gap-2 items-center">
                                     <p className="text-white text-[20px] ">{contact.icon}</p>
                                     <p className="text-white text-[20px] font-['Chakra_Petch'] leading-[100%] ">{contact.number}</p>
                                 </div>
@@ -106,7 +106,7 @@ function Footer() {
                     <p className=" text-[#D2FF00] text-[20px] leading-[100%] font-bold  ">{t("footer.contactUs")}</p>
                     <div className="flex flex-col gap-3" >
                         {Contacts.map((contact) => (
-                            <div key={contact.id} className="flex gap-2 items-centers">
+                            <div key={contact.id} className="flex gap-2 items-center">
                                 <p className="text-white ">{contact.icon}</p>
                                 <p className="text-white font-['Chakra_Petch'] leading-[100%]  ">{contact.number}</p>
                             </div>

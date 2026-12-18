@@ -12,7 +12,16 @@ import it from "./locales/it.json";
 import ja from "./locales/ja.json";
 import ko from "./locales/ko.json";
 import zh from "./locales/zh.json";
-const savedLang = localStorage.getItem("lang") || "en";
+export const SUPPORTED_LANGS = ["en", "tr", "ar", "es", "fr", "pt", "de", "it", "ja", "ko", "zh"];
+
+// Prefer the language in the URL so the first render already matches it.
+const urlLang = window.location.pathname.split("/")[1];
+const storedLang = localStorage.getItem("lang");
+const savedLang = SUPPORTED_LANGS.includes(urlLang)
+  ? urlLang
+  : SUPPORTED_LANGS.includes(storedLang)
+    ? storedLang
+    : "en";
 i18n.use(initReactI18next).init({
   resources: {
     ar: { translation: ar },

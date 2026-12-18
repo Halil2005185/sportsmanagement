@@ -17,7 +17,7 @@ import LatestNews from "../../components/LatestNews/latestNews";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import i18n from "../../i18n";
+import useCurrentLang from "../../hooks/useCurrentLang";
 const MotionLink = motion.create(Link);
 const container = {
     hidden: {},
@@ -46,9 +46,8 @@ const latestNewsCards = [
     "card4",
 ];
 const viewport = { once: true, amount: 0.1, margin: "0px 0px -150px 0px" };
-const currentLang = i18n.language || localStorage.getItem("lang") || "en";
-
 function Home() {
+    const currentLang = useCurrentLang();
     const { t } = useTranslation();
     const [open, setOpen] = useState(true);
     return (

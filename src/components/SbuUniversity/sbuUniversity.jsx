@@ -4,8 +4,8 @@ import mans from "/images/mans.jpg"
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Autoplay, Pagination } from "swiper/modules";
-import i18n from "../../i18n";
-const currentLang = i18n.language || localStorage.getItem("lang") || "en";
+import useCurrentLang from "../../hooks/useCurrentLang";
+
 import "swiper/css/pagination";
 
 import "swiper/css";
@@ -13,6 +13,7 @@ import "swiper/css/effect-coverflow";
 import { Link } from "react-router-dom";
 
 function SbuUniversity({ title, description, button }) {
+    const currentLang = useCurrentLang();
     const images = [mans, mans, mans, mans, mans];
 
     return (

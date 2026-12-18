@@ -325,6 +325,14 @@
         "highlight": "clientes",
         "after": "sobre nosotros"
       }
+    },
+    "search": {
+      "results": "{{count}} artículos encontrados",
+      "noResults": "Ningún artículo coincide con tu búsqueda",
+      "noResultsHint": "Prueba otra palabra o borra los filtros.",
+      "clear": "Borrar filtros",
+      "voice": "Buscar por voz",
+      "listening": "Escuchando..."
     }
   },
   "newsContactPage": {
@@ -349,7 +357,10 @@
     "relatedTopics": {
       "before": "Temas",
       "after": "relacionados"
-    }
+    },
+    "backToNews": "Volver a noticias",
+    "by": "Por",
+    "readTime": "{{count}} min de lectura"
   },
   "searchSection": {
     "placeholder": "Buscar por tema..."
@@ -361,63 +372,99 @@
         "date": "25 Oct 2025",
         "title": "Partidos Nocturnos",
         "description": "Gestionamos la planificación entre bastidores con experiencia, mientras te ayudamos a destacar en el campo.",
-        "tags": ["Fútbol", "Análisis", "Estrategia"],
+        "tags": [
+          "Fútbol",
+          "Análisis",
+          "Estrategia"
+        ],
         "author": "Ahmed Ali"
       },
       "card2": {
         "date": "28 Oct 2025",
         "title": "Estrategia de Partido",
         "description": "Planificación táctica profesional diseñada para mejorar la coordinación del equipo y el rendimiento en los partidos.",
-        "tags": ["Tácticas", "Entrenamiento", "Planificación"],
+        "tags": [
+          "Tácticas",
+          "Entrenamiento",
+          "Planificación"
+        ],
         "author": "John Carter"
       },
       "card3": {
         "date": "02 Nov 2025",
         "title": "Desarrollo de Jugadores",
         "description": "Ayudamos a los atletas a mejorar su rendimiento técnico y mental mediante sistemas de entrenamiento modernos.",
-        "tags": ["Entrenamiento", "Jugadores", "Desarrollo"],
+        "tags": [
+          "Entrenamiento",
+          "Jugadores",
+          "Desarrollo"
+        ],
         "author": "Michael Lee"
       },
       "card4": {
         "date": "06 Nov 2025",
         "title": "Análisis Deportivo",
         "description": "El análisis basado en datos ofrece información más profunda sobre el rendimiento del equipo y de los jugadores.",
-        "tags": ["Datos", "Rendimiento", "Análisis"],
+        "tags": [
+          "Datos",
+          "Rendimiento",
+          "Análisis"
+        ],
         "author": "Sarah Wilson"
       },
       "card5": {
         "date": "10 Nov 2025",
         "title": "Entrenamiento de Élite",
         "description": "Personal técnico experimentado que guía a jugadores y equipos hacia el éxito a largo plazo.",
-        "tags": ["Entrenador", "Liderazgo", "Éxito"],
+        "tags": [
+          "Entrenador",
+          "Liderazgo",
+          "Éxito"
+        ],
         "author": "David Brown"
       },
       "card6": {
         "date": "14 Nov 2025",
         "title": "Apoyo a Árbitros",
         "description": "Consultoría avanzada para árbitros y soluciones de gestión de partidos para ligas profesionales.",
-        "tags": ["Árbitro", "Liga", "Apoyo"],
+        "tags": [
+          "Árbitro",
+          "Liga",
+          "Apoyo"
+        ],
         "author": "Emma Taylor"
       },
       "card7": {
         "date": "18 Nov 2025",
         "title": "Red de Scouting",
         "description": "Conectamos atletas con talento con los clubes y oportunidades adecuadas en todo el mundo.",
-        "tags": ["Scouting", "Talento", "Red"],
+        "tags": [
+          "Scouting",
+          "Talento",
+          "Red"
+        ],
         "author": "Chris Martin"
       },
       "card8": {
         "date": "21 Nov 2025",
         "title": "Rendimiento Médico",
         "description": "Reducción de riesgos de lesión y mejora de la recuperación a través de las ciencias del deporte y el apoyo médico.",
-        "tags": ["Salud", "Recuperación", "Ciencia"],
+        "tags": [
+          "Salud",
+          "Recuperación",
+          "Ciencia"
+        ],
         "author": "Laura White"
       },
       "card9": {
         "date": "25 Nov 2025",
         "title": "El Futuro del Fútbol",
         "description": "Explorando la innovación y la tecnología que moldean la próxima generación del fútbol.",
-        "tags": ["Innovación", "Tecnología", "Futuro"],
+        "tags": [
+          "Innovación",
+          "Tecnología",
+          "Futuro"
+        ],
         "author": "Daniel Green"
       }
     }
@@ -591,7 +638,16 @@
     },
     "searchNumber": "Buscar número",
     "searchLanguage": "Buscar idioma...",
-    "searchCountry": "Buscar país..."
+    "searchCountry": "Buscar país...",
+    "validation": {
+      "required": "Este campo es obligatorio",
+      "email": "Introduce un correo electrónico válido",
+      "message": "El mensaje debe tener al menos 10 caracteres",
+      "sending": "Enviando...",
+      "successTitle": "¡Mensaje enviado!",
+      "successText": "Gracias {{name}}, te responderemos en menos de 24 horas.",
+      "sendAnother": "Enviar otro mensaje"
+    }
   },
   "footer": {
     "description": "OA Sports es una empresa multifacética de consultoría y gestión deportiva que reúne experiencia multidisciplinaria bajo un mismo techo.",
@@ -607,5 +663,58 @@
       "article": "Artículo",
       "contact": "Contáctanos"
     }
+  },
+  "common": {
+    "siteName": "Gestión Deportiva",
+    "backHome": "Volver al inicio",
+    "contactUs": "Contáctanos"
+  },
+  "paymentPage": {
+    "title": {
+      "before": "Completa tu",
+      "highlight": "pago"
+    },
+    "cardNumber": "Número de tarjeta",
+    "cardHolder": "Nombre del titular",
+    "cardHolderPlaceholder": "Nombre en la tarjeta",
+    "cvv": "Código de seguridad",
+    "expiry": "Fecha de vencimiento",
+    "payNow": "Pagar ahora",
+    "processing": "Procesando...",
+    "orderDetails": "Detalles del pedido",
+    "plan": "Plan",
+    "duration": "Duración",
+    "oneMonth": "1 mes",
+    "total": "Total",
+    "changePlan": "Cambiar plan",
+    "demoNote": "Pago de demostración: no se realiza ningún cobro real.",
+    "testHint": "Usa 4242 4242 4242 4242 para un pago exitoso, o 4000 0000 0000 0002 para ver uno rechazado.",
+    "errors": {
+      "cardNumber": "Introduce un número de tarjeta válido",
+      "cardHolder": "Introduce el nombre de la tarjeta",
+      "expiry": "Introduce una fecha futura válida (MM/AA)",
+      "cvv": "Introduce un código de 3 o 4 dígitos"
+    }
+  },
+  "paymentResult": {
+    "success": {
+      "before": "Tu pago se completó",
+      "highlight": "con éxito",
+      "after": ""
+    },
+    "failed": {
+      "before": "No pudimos",
+      "highlight": "completar",
+      "after": "tu pago",
+      "reason": "Tu tarjeta fue rechazada. No se cobró dinero de tu cuenta."
+    },
+    "orderNumber": "Número de pedido",
+    "date": "Fecha",
+    "card": "Tarjeta",
+    "downloadInvoice": "Descargar factura",
+    "tryAgain": "Intentar de nuevo",
+    "noOrder": "No se encontró ningún pedido. Elige un plan para empezar.",
+    "seePlans": "Ver planes",
+    "invoice": "Factura"
   }
 }

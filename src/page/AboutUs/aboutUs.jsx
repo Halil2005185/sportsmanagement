@@ -33,7 +33,7 @@ function AboutUs() {
         <section className="bg-[#121212]">
             <div className=" w-[96%] sm:w-[90%] mx-auto ">
                 <h2 className="italic font-bold leading-[100%] py-8 font-['Platypi'] text-white text-[48px] pl-4">
-                    <span className="text-[#D2FF00]">{t("aboutPage.hero.title.highlight")} </span>{t("aboutPage.hero.title.highlight")}
+                    <span className="text-[#D2FF00]">{t("aboutPage.hero.title.highlight")} </span>{t("aboutPage.hero.title.after")}
                 </h2>
                 <div>
                     <div className="hidden lg:flex items-center flex-col lg:flex-row justify-between gap-4">

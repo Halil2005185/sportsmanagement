@@ -18,9 +18,7 @@ import dashbord from "/images/dashbord.png";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import i18n from "../../i18n";
-
-const currentLang = i18n.language || localStorage.getItem("lang") || "en";
+import useCurrentLang from "../../hooks/useCurrentLang";
 
 const item = {
     hidden: { opacity: 0, y: 50 },
@@ -28,6 +26,7 @@ const item = {
 };
 
 function Services() {
+    const currentLang = useCurrentLang();
     const { t } = useTranslation()
     const AllServices = [
         { id: 1, label: "servicesPage.tabs.tab1" },

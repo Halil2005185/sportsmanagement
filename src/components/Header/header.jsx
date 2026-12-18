@@ -19,6 +19,7 @@ import { motion } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import i18n from "../../i18n.js"
+import useCurrentLang from "../../hooks/useCurrentLang"
 const MotionLink = motion.create(Link)
 
 
@@ -82,15 +83,12 @@ const LangItem = {
 
 
 function Header() {
-    const currentLang = i18n.language || localStorage.getItem("lang") || "en";
-    const SELCLANG = localStorage.getItem("SelectedLang") || 2;
-    console.log(SELCLANG);
+    const currentLang = useCurrentLang();
 
     const navigate = useNavigate();
     const { t } = useTranslation()
     const [showLanguage, setShowLanguage] = useState(false)
     const [showLanguageMobile, setShowLanguageMobile] = useState(false)
-    const [handleLanguage, setHandleLanguage] = useState(SELCLANG)
     const [openMenu, setOpenMenu] = useState(false)
     const langMenuRef = useRef()
     const { pathname } = useLocation()
@@ -127,16 +125,16 @@ function Header() {
         document.addEventListener("mousedown", handler)
         return () => document.removeEventListener("mousedown", handler)
     }, [])
-    function Handeler(id, code) {
-        setHandleLanguage(id);
+    function Handeler(code) {
         setShowLanguage(false);
         setShowLanguageMobile(false)
         i18n.changeLanguage(code);
 
         localStorage.setItem("lang", code);
-        localStorage.setItem("SelectedLang", id);
+        localStorage.removeItem("SelectedLang");
+        setOpenMenu(false);
         const newPath = pathname.replace(
-            /^\/(en|tr|ar|es|fr|pt|de|it|ja|ko|zh)/,
+            /^\/(en|tr|ar|es|fr|pt|de|it|ja|ko|zh)(?=\/|$)/,
             `/${code}`
         );
 
@@ -172,7 +170,7 @@ function Header() {
 
                         <div className="flex items-center gap-2">
 
-                            {Languages.filter((lang) => lang.id == handleLanguage).map((lang) => (
+                            {Languages.filter((lang) => lang.code === currentLang).map((lang) => (
                                 <div className="flex items-center gap-2" key={lang.id}>
                                     <img className="w-[20px]" src={lang.image} alt="" />
                                     <p className="text-white font-bold font-['Chakra_Petch']">{lang.label}</p>
@@ -194,7 +192,7 @@ function Header() {
                                 <motion.div
                                     key={language.id}
                                     variants={LanguageItem}
-                                    onClick={() => Handeler(language.id, language.code)}
+                                    onClick={() => Handeler(language.code)}
                                     className="cursor-pointer flex items-center gap-2 px-4 py-2"
                                 >
                                     <img className="w-[21px]" src={language.image} alt="" />
@@ -224,7 +222,7 @@ function Header() {
                 variants={menuContainer}
                 initial="hidden"
                 animate={openMenu ? "show" : "hidden"}
-                className={`${openMenu ? "h-[525px]" : "h-  0 hidden"} absolute z-50 left-0 top-full w-screen bg-[#1C1C1C] px-4 pb-4 transition-all duration-150`}>
+                className={`${openMenu ? "h-[525px]" : "h-0 hidden"} absolute z-50 left-0 top-full w-screen bg-[#1C1C1C] px-4 pb-4 transition-all duration-150`}>
                 {/* nav group */}
                 <motion.div
                     variants={navContainer}
@@ -247,7 +245,7 @@ function Header() {
                     className=" flex items-center relative gap-2 mt-4 justify-between">
                     <p className="font-bold  text-white font-['Chakra_Petch']">{t("header.navbar.language")}</p>
                     <div onClick={() => setShowLanguageMobile(prev => !prev)} className="cursor-pointer flex items-center gap-2">
-                        {Languages.filter((lang) => lang.id == handleLanguage).map((lang) => (
+                        {Languages.filter((lang) => lang.code === currentLang).map((lang) => (
                             <div className="flex items-center gap-2" key={lang.id}>
                                 <img className="w-[20px]" src={lang.image} alt="use" />
                                 <p className="text-white font-bold font-['Chakra_Petch']">
@@ -269,7 +267,7 @@ function Header() {
                                 <motion.div
                                     key={language.id}
                                     variants={LanguageItem}
-                                    onClick={() => Handeler(language.id, language.code)}
+                                    onClick={() => Handeler(language.code)}
                                     className="cursor-pointer flex items-center gap-2 px-4 py-2"
                                 >
                                     <img className="w-[21px]" src={language.image} alt="" />

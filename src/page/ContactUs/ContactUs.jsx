@@ -5,6 +5,7 @@ import { MdOutlinePhoneInTalk } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { FaTelegramPlane } from "react-icons/fa";
 import { HiOutlineMailOpen } from "react-icons/hi";
+import { LuCircleCheckBig } from "react-icons/lu";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
@@ -24,19 +25,82 @@ function ContactUs() {
     const [languageSearch, setLanguageSearch] = useState("");
     const [numberSearch, setNumberSearch] = useState("");
     const { t } = useTranslation();
+    const [fields, setFields] = useState({ firstName: "", lastName: "", email: "", phone: "", message: "" });
+    const [errors, setErrors] = useState({});
+    const [status, setStatus] = useState("idle"); // idle | sending | sent
+    const [sentName, setSentName] = useState("");
+
+    function updateField(name, value) {
+        setFields((prev) => ({ ...prev, [name]: value }));
+        if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+
+    function validate() {
+        const next = {};
+        if (!fields.firstName.trim()) next.firstName = t("contactPage.validation.required");
+        if (!fields.lastName.trim()) next.lastName = t("contactPage.validation.required");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fields.email.trim())) next.email = t("contactPage.validation.email");
+        if (fields.message.trim().length < 10) next.message = t("contactPage.validation.message");
+        setErrors(next);
+        return next;
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        if (status === "sending") return;
+        const found = validate();
+        const firstInvalid = Object.keys(found)[0];
+        if (firstInvalid) {
+            document.getElementById(firstInvalid)?.focus();
+            return;
+        }
+        setStatus("sending");
+        const entry = {
+            ...fields,
+            country: countries[selectdCountry]?.name?.common ?? "",
+            language: uniqueLanguages[selectdLanguage] ?? "",
+            role: AllRole[selectdRole]?.label ?? "",
+            dialCode: phoneNum[selectdNum]?.idd ? `${phoneNum[selectdNum].idd.root ?? ""}${phoneNum[selectdNum].idd.suffixes?.[0] ?? ""}` : "",
+            sentAt: new Date().toISOString(),
+        };
+        // No backend yet: keep messages in the browser so the flow can be demonstrated.
+        setTimeout(() => {
+            try {
+                const saved = JSON.parse(localStorage.getItem("contactMessages") || "[]");
+                localStorage.setItem("contactMessages", JSON.stringify([...saved, entry]));
+            } catch {
+                // Storage can be unavailable (private mode); the demo still continues.
+            }
+            setSentName(fields.firstName.trim());
+            setFields({ firstName: "", lastName: "", email: "", phone: "", message: "" });
+            setStatus("sent");
+        }, 1200);
+    }
+
+    const fieldBorder = (name) => errors[name] ? "border-[#FF6B6B]" : "border-[#2B2B2B] focus:border-[#D2FF00]";
+    const errorText = (name) => errors[name] && (
+        <p id={`${name}-error`} role="alert" className="text-[#FF6B6B] font-['Chakra_Petch'] text-[14px]">{errors[name]}</p>
+    );
 
     useEffect(() => {
-        fetch("https://restcountries.com/v3.1/all?fields=name,capital,currencies")
-            .then((res) => res.json())
-            .then((data) => setCountries(data));
-        fetch("https://restcountries.com/v3.1/all?fields=languages")
-            .then((res) => res.json())
-            .then((data) => setLanguages(data));
-
-        fetch("https://restcountries.com/v3.1/all?fields=name,idd,cca2,flags")
-            .then((res) => res.json())
-            .then((data) => setPhoneNum(data));
-
+        let cancelled = false;
+        // One request instead of three; a failed request leaves the lists empty instead of crashing the page.
+        fetch("https://restcountries.com/v3.1/all?fields=name,languages,idd,cca2,flags")
+            .then((res) => {
+                if (!res.ok) throw new Error(`restcountries ${res.status}`);
+                return res.json();
+            })
+            .then((data) => {
+                if (cancelled || !Array.isArray(data)) return;
+                const sorted = [...data].sort((a, b) => a.name.common.localeCompare(b.name.common));
+                setCountries(sorted);
+                setLanguages(sorted);
+                setPhoneNum(sorted);
+            })
+            .catch((err) => console.error("Could not load country list:", err));
+        return () => {
+            cancelled = true;
+        };
     }, []);
 
     const uniqueLanguages = [
@@ -112,7 +176,21 @@ function ContactUs() {
                     {t("contactPage.hero.title.after")}
                 </motion.h2>
                 <div className="w-full flex  flex-col items-center lg:flex-row  gap-8 justify-between  bg-[#1C1C1C] rounded-[40px] lg:h-fit py-6 px-4 lg:p-10 ">
-                    <form className="w-full">
+                    {status === "sent" ? (
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        role="status"
+                        className="w-full flex flex-col items-center justify-center text-center gap-6 py-16">
+                        <LuCircleCheckBig className="text-[#D2FF00] text-[110px] drop-shadow-[0_10px_40px_#D2FF00]" />
+                        <h3 className="text-white font-['Platypi'] italic font-bold text-[32px] md:text-[44px]">{t("contactPage.validation.successTitle")}</h3>
+                        <p className="text-[#D5D7DA] font-['Chakra_Petch'] text-[18px] md:text-[22px] max-w-[480px]">{t("contactPage.validation.successText", { name: sentName })}</p>
+                        <button type="button" onClick={() => setStatus("idle")} className="rounded-[8px] border-[1px] border-[#D2FF00] text-[#D2FF00] hover:bg-[#D2FF001A] py-4 px-8 font-['Geist'] font-bold transition-colors">
+                            {t("contactPage.validation.sendAnother")}
+                        </button>
+                    </motion.div>
+                    ) : (
+                    <form className="w-full" noValidate onSubmit={handleSubmit}>
                         <motion.div
                             variants={container}
                             initial="hidden"
@@ -130,7 +208,13 @@ function ContactUs() {
                                     <input
                                         type="text"
                                         id="firstName"
-                                        className="bg-[#2B2B2B] border-[1px] border-[#2B2B2B] focus:border-[#D2FF00] text-white  outline-none rounded-[12px] py-[18px] px-4 "/>
+                                        autoComplete="given-name"
+                                        value={fields.firstName}
+                                        onChange={(e) => updateField("firstName", e.target.value)}
+                                        aria-invalid={Boolean(errors.firstName)}
+                                        aria-describedby={errors.firstName ? "firstName-error" : undefined}
+                                        className={`${fieldBorder("firstName")} bg-[#2B2B2B] border-[1px] text-white outline-none rounded-[12px] py-[18px] px-4`}/>
+                                    {errorText("firstName")}
                                 </div>
                                 <div className="flex flex-col gap-2 w-full lg:w-[50%]">
                                     <label
@@ -141,23 +225,35 @@ function ContactUs() {
                                     <input
                                         type="text"
                                         id="lastName"
-                                        className="bg-[#2B2B2B] border-[1px] border-[#2B2B2B] focus:border-[#D2FF00] text-white  outline-none rounded-[12px] py-[18px] px-4 "/>
+                                        autoComplete="family-name"
+                                        value={fields.lastName}
+                                        onChange={(e) => updateField("lastName", e.target.value)}
+                                        aria-invalid={Boolean(errors.lastName)}
+                                        aria-describedby={errors.lastName ? "lastName-error" : undefined}
+                                        className={`${fieldBorder("lastName")} bg-[#2B2B2B] border-[1px] text-white outline-none rounded-[12px] py-[18px] px-4`}/>
+                                    {errorText("lastName")}
                                 </div>
                             </motion.div>
 
                             <motion.div variants={item} className="flex flex-col gap-2">
                                 <label
-                                    htmlFor="Email"
+                                    htmlFor="email"
                                     className="text-[#D5D7DA] font-['Platypi'] font-bold text-[26px] italic "
                                 >
                                     {t("contactPage.form.email")}
                                 </label>
                                 <input
                                     type="email"
-                                    id="Email"
+                                    id="email"
+                                    autoComplete="email"
+                                    value={fields.email}
+                                    onChange={(e) => updateField("email", e.target.value)}
+                                    aria-invalid={Boolean(errors.email)}
+                                    aria-describedby={errors.email ? "email-error" : undefined}
                                     placeholder={t("contactPage.form.emailPlaceholder")}
-                                    className="placeholder:text-[#535862] bg-[#2B2B2B] border-[1px] border-[#2B2B2B] focus:border-[#D2FF00] text-white  outline-none rounded-[12px] py-[18px] px-4 "
+                                    className={`${fieldBorder("email")} placeholder:text-[#535862] bg-[#2B2B2B] border-[1px] text-white outline-none rounded-[12px] py-[18px] px-4`}
                                 />
+                                {errorText("email")}
                             </motion.div>
 
                             {/* Country */}
@@ -382,9 +478,12 @@ function ContactUs() {
                                         </div>
                                     </div>
                                     <input
-                                        type="text"
+                                        type="tel"
                                         id="number"
-                                        placeholder="+1 00000000"
+                                        autoComplete="tel-national"
+                                        value={fields.phone}
+                                        onChange={(e) => updateField("phone", e.target.value.replace(/[^\d\s-]/g, ""))}
+                                        placeholder="000 000 0000"
                                         className="w-full text-[20px] placeholder:text-[#535862] bg-[#2B2B2B] border-[1px] border-gray-300 sm:border-[#2B2B2B] focus:border-[#D2FF00] text-white  rounded-[12px] py-[18px] px-4 "
                                     />
                                 </div>
@@ -392,29 +491,42 @@ function ContactUs() {
 
                             <motion.div variants={item} className="flex flex-col gap-2">
                                 <label
-                                    htmlFor="Email"
+                                    htmlFor="message"
                                     className="text-[#D5D7DA] font-['Platypi'] font-bold text-[26px] italic "
                                 >
                                     {t("contactPage.form.message")}
                                 </label>
                                 <textarea
-                                    name=""
-                                    id=""
+                                    id="message"
+                                    rows={5}
+                                    maxLength={1000}
+                                    value={fields.message}
+                                    onChange={(e) => updateField("message", e.target.value)}
+                                    aria-invalid={Boolean(errors.message)}
+                                    aria-describedby={errors.message ? "message-error" : undefined}
                                     placeholder={t("contactPage.form.messagePlaceholder")}
-                                    className="text-[20px] resize-none placeholder:text-[#535862] bg-[#2B2B2B] border-[1px] border-[#2B2B2B] focus:border-[#D2FF00] text-white  outline-none rounded-[12px] py-[18px] px-4 "
+                                    className={`${fieldBorder("message")} text-[20px] resize-none placeholder:text-[#535862] bg-[#2B2B2B] border-[1px] text-white outline-none rounded-[12px] py-[18px] px-4`}
                                 ></textarea>
+                                <div className="flex justify-between gap-4">
+                                    <span>{errorText("message")}</span>
+                                    <span className="text-[#535862] font-['Chakra_Petch'] text-[14px] shrink-0">{fields.message.length}/1000</span>
+                                </div>
                             </motion.div>
 
-                            <motion.div
+                            <motion.button
+                                type="submit"
                                 variants={item}
-                                className="rounded-[8px] cursor-pointer bg-[#D2FF00] py-[18px] px-6 flex items-center justify-center shadow-[0_8px_16px_0_#D2FF0029,0_71px_29px_0_#D2FF000A,0_40px_24px_0_#D2FF0021,0_18px_18px_0_#D2FF0036,0_4px_10px_0_#D2FF0040]"
+                                disabled={status === "sending"}
+                                className="rounded-[8px] cursor-pointer bg-[#D2FF00] hover:brightness-110 disabled:opacity-70 disabled:cursor-wait transition-all py-[18px] px-6 flex items-center justify-center gap-3 shadow-[0_8px_16px_0_#D2FF0029,0_71px_29px_0_#D2FF000A,0_40px_24px_0_#D2FF0021,0_18px_18px_0_#D2FF0036,0_4px_10px_0_#D2FF0040]"
                             >
-                                <p className="font-['Geist'] font-bold text-[26px] leading-[100%] ">
-                                    {t("contactPage.form.sendMessage")}
-                                </p>
-                            </motion.div>
+                                {status === "sending" && <span className="w-6 h-6 border-2 border-[#121212] border-t-transparent rounded-full animate-spin" />}
+                                <span className="font-['Geist'] font-bold text-[26px] leading-[100%]">
+                                    {status === "sending" ? t("contactPage.validation.sending") : t("contactPage.form.sendMessage")}
+                                </span>
+                            </motion.button>
                         </motion.div>
                     </form>
+                    )}
                     <video
                         src={footballMan}
                         autoPlay

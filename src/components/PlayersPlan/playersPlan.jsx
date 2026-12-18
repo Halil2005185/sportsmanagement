@@ -2,7 +2,7 @@ import { CiCircleCheck } from "react-icons/ci";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import i18n from "../../i18n";
+import useCurrentLang from "../../hooks/useCurrentLang";
 
 const item = {
     hidden: { opacity: 0, y: 50 },
@@ -15,14 +15,12 @@ const item = {
         },
     },
 };
-const currentLang = i18n.language || localStorage.getItem("lang") || "en";
-
 function PlayersPlan({ cardNum }) {
+    const currentLang = useCurrentLang();
     const { t } = useTranslation()
     const features = t(`pricingPage.cards.${cardNum}.features`, {
         returnObjects: true
     });
-    console.log(features);
 
     return (
         <motion.section
@@ -36,7 +34,7 @@ function PlayersPlan({ cardNum }) {
                 variants={item}
                 className="bg-[#1C1C1C] w-[98%] mx-auto md:w-[483px] h-fit gap-8 md:h-[340px] rounded-[18px] p-[18px] flex flex-col justify-between"
             >
-                <h4 className="text-white font-bol italic text-[26px] md:text-[32px] leading-[100%] font-['Platypi']  ">
+                <h4 className="text-white font-bold italic text-[26px] md:text-[32px] leading-[100%] font-['Platypi']  ">
                     {t(`pricingPage.cards.${cardNum}.title`)}
                 </h4>
                 <p className="text-[#D5D7DA] font-['Chakra_Petch']  md:text-[24px] leading-[100%]">
@@ -51,17 +49,15 @@ function PlayersPlan({ cardNum }) {
                         {t("pricingPage.perMonth")}
                     </p>
                 </div>
-                <div className="cursor-pointer w-[95%] rounded-[8px] py-[18px] px-[24px] bg-[#D2FF00] flex items-center justify-center ">
-                    <Link to={`${currentLang}/pricing/payment`}>
-                        <p className="font-bold leading-[100%] font-['Chakra_Petch'] md:text-[20px] ">
-                            {t("pricingPage.startNow")}
-                        </p>
-                    </Link>
-                </div>
+                <Link to={`/${currentLang}/pricing/payment?plan=${cardNum}`} className="cursor-pointer w-[95%] rounded-[8px] py-[18px] px-[24px] bg-[#D2FF00] flex items-center justify-center hover:brightness-110 transition-all duration-200">
+                    <p className="font-bold leading-[100%] font-['Chakra_Petch'] md:text-[20px] ">
+                        {t("pricingPage.startNow")}
+                    </p>
+                </Link>
             </motion.div>
             <motion.div variants={item} className="flex flex-col gap-10">
-                {features.map((feature) => (
-                    <div className="flex items-center gap-2 ">
+                {Array.isArray(features) && features.map((feature) => (
+                    <div key={feature} className="flex items-center gap-2 ">
                         <CiCircleCheck className="text-[#D2FF00] [text-shadow:0px_1px_6px_#D2FF008A]" />
                         <p className="text-[#D5D7DA] leading-[100%] md:text-[24px] font-['Chakra_Petch']  ">
                             {feature}{" "}
